@@ -144,7 +144,7 @@ VJ.AddConVar("VJ_CON_MapSpawner_DelayMax", 3, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIF
 
 if CLIENT then
     hook.Add("PopulateToolMenu", "VJ_ADDTOMENU_CON", function()
-        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "Contagion - General", "Contagion - General", "", "", function(panel)
+        spawnmenu.AddToolMenuOption("DrVrej", "SNPC Configures", "Contagion - Main", "Contagion - Main", "", "", function(panel)
             panel:AddControl("Button", {Text = "#vjbase.menu.general.reset.everything", Command = "VJ_CON_ZombieOverlay 1\nVJ_CON_OldOverlay 0"})
             panel:Help("Client-Side Options:")
             panel:CheckBox("Enable Screen Overlay When Controlling Zombies?", "VJ_CON_ZombieOverlay")

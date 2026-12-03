@@ -302,8 +302,8 @@ function ENT:Think()
                         local enemy = v.EnemyData.Target
                         self:CheckEnemyDistance(v)
                         if IsValid(enemy) && !VJ.HasValue(self.tbl_NPCsWithEnemies, v) then
-                                table_insert(self.tbl_NPCsWithEnemies, v)
-                            elseif !IsValid(enemy) then
+                            table_insert(self.tbl_NPCsWithEnemies, v)
+                        elseif !IsValid(enemy) then
                             if VJ.HasValue(self.tbl_NPCsWithEnemies, v) then
                                 table_remove(self.tbl_NPCsWithEnemies, i)
                             end
@@ -378,7 +378,7 @@ function ENT:Think()
             self.CanSpawnBossZombie = true
             if CurTime() > self.NextBossZombieSpawnTime then
                 self:SpawnBossZombie(self:PickZombie(self.BossZombie), self:FindSpawnPosition(true))
-                self.NextBossZombieSpawnTime = CurTime() +math_rand(4,20)
+                self.NextBossZombieSpawnTime = CurTime() + math_rand(4,20)
             end
         end
         -- Spawns Hordes
