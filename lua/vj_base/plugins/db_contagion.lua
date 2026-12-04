@@ -50,15 +50,15 @@ VJ.AddNPC("Random Zombie Spawner", "sent_vj_con_sp", spawnCategory)
 VJ.AddNPC("Random Zombie Spawner (Single)", "sent_vj_con_sinsp", spawnCategory)
 VJ.AddNPC("Zombie Map Spawner", "sent_vj_con_mapspawner", spawnCategory)
 
--- Particles --
+-- Particles
 VJ.AddParticle("particles/vj_con_blood_impact.pcf", {
     "vj_con_blood_impact_red_01"
 })
 
--- Decals --
+-- Decals
 game.AddDecal("VJ_CON_Blood", {"vj_contagion/decals/blood_splatter/blood_splatter_zombie01", "vj_contagion/decals/blood_splatter/blood_splatter_zombie02", "vj_contagion/decals/blood_splatter/blood_splatter_zombie03", "vj_contagion/decals/blood_splatter/blood_splatter_zombie04", "vj_contagion/decals/blood_splatter/blood_splatter_zombie05", "vj_contagion/decals/blood_splatter/blood_splatter_zombie06"})
 
--- Precache Models --
+-- Precache Models
 util.PrecacheModel("models/vj_contagion/zombies/carrier_zombie.mdl")
 util.PrecacheModel("models/vj_contagion/zombies/civillian_zombie.mdl")
 util.PrecacheModel("models/vj_contagion/zombies/common_zombie_a_c.mdl")
@@ -119,7 +119,7 @@ util.PrecacheModel("models/vj_contagion/zombies/screamer_bride.mdl")
 /*util.PrecacheModel("models/vj_contagion/zombies/contagion_shared_zombie.mdl")
 util.PrecacheModel("models/vj_contagion/zombies/contagion_shared_zombie_female.mdl")*/
 
--- ConVars --
+-- ConVars
 VJ.AddConVar("VJ_CON_AllowClimbing", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_CON_SprinterChance", 10, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_CON_Panic", 0, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
@@ -130,7 +130,7 @@ VJ.AddConVar("VJ_CON_CorpseEffects", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddClientConVar("VJ_CON_ZombieOverlay", 1, "Screen Overlay When Controlling Zombies")
 VJ.AddClientConVar("VJ_CON_OldOverlay", 0, "Earlier Screen Overlay When Controlling Zombies")
 
--- Map Spawner ConVars --
+-- Map Spawner ConVars
 VJ.AddConVar("VJ_CON_MapSpawner_Enabled", 1, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_CON_MapSpawner_MaxZom", 80, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
 VJ.AddConVar("VJ_CON_MapSpawner_HordeCount", 35, bit_bor(FCVAR_ARCHIVE, FCVAR_NOTIFY))
