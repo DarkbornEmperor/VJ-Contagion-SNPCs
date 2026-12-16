@@ -34,14 +34,14 @@ ENT.FlinchHitGroupMap = {
 ENT.HasDeathAnimation = true
 ENT.DeathAnimationChance = 1
 ENT.AnimTbl_Death = {"vjseq_death2013_01", "vjseq_death2013_02", "vjseq_death2013_03", "vjseq_death2013_04"}
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 2,
     ThirdP_Offset = Vector(40, 25, -50),
     FirstP_Bone = "ValveBiped.Bip01_Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "common/null.wav"
 

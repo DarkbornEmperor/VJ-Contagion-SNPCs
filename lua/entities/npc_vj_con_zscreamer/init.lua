@@ -30,14 +30,14 @@ ENT.AnimTbl_Flinch = {"vjges_flinch_01", "vjges_flinch_02"}
 ENT.HasDeathAnimation = true
 ENT.DeathAnimationChance = 1
 ENT.AnimTbl_Death = ACT_DIESIMPLE
-    -- ====== Controller Data ====== --
+
 ENT.ControllerParams = {
     CameraMode = 2,
     ThirdP_Offset = Vector(40, 25, -50),
     FirstP_Bone = "ValveBiped.Bip01_Head",
     FirstP_Offset = Vector(0, 0, 5),
 }
-    -- ====== Sound File Paths ====== --
+
 ENT.SoundTbl_FootStep =
     "common/null.wav"
 
