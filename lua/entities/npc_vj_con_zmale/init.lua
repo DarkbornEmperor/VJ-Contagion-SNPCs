@@ -469,30 +469,20 @@ function ENT:Controller_Initialize(ply, controlEnt)
     ply:ChatPrint("USE: Attack Door")
     ply:ChatPrint("ATTACK2: Command")
 
-    net.Start("VJ_CON_Zombie_HUD")
-        net.WriteBool(false)
-        net.WriteEntity(self)
-    net.Send(ply)
-
-    function self.VJ_Controller:OnStopControlling()
-        net.Start("VJ_CON_Zombie_HUD")
-            net.WriteBool(true)
-            net.WriteEntity(self)
-        net.Send(ply)
-    end
-
+    local npc = self
+    npc.JumpParams.Enabled = false
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        if self:GetNPC().Zombie_Crippled then
-            self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-            self.VJC_BullseyeTracking = self:GetCameraMode() == 2
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        if myNPC.Zombie_Crippled then
+            self.VJC_NPC_CanTurn = myCamMode == 2
+            self.VJC_BullseyeTracking = myCamMode == 2
         else
-            self.VJC_NPC_CanTurn = self:GetCameraMode() == 1
-            self.VJC_BullseyeTracking = self:GetCameraMode() == 1
+            self.VJC_NPC_CanTurn = myCamMode == 1
+            self.VJC_BullseyeTracking = myCamMode == 1
         end
-        self:GetNPC().EnemyDetection = true
-        self:GetNPC().JumpParams.Enabled = false
     end
 
     function controlEnt:OnKeyBindPressed(key)
@@ -507,6 +497,21 @@ function ENT:Controller_Initialize(ply, controlEnt)
                 self:GetPlayer():ChatPrint("Blend Enabled")
             end
         end
+    end
+
+    net.Start("VJ_CON_Zombie_HUD")
+        net.WriteBool(false)
+        net.WriteEntity(self)
+    net.Send(ply)
+
+    function controlEnt:OnStopControlling()
+        if IsValid(npc) then
+            npc.JumpParams.Enabled = true
+        end
+        net.Start("VJ_CON_Zombie_HUD")
+            net.WriteBool(true)
+            net.WriteEntity(self)
+        net.Send(ply)
     end
 end
 ---------------------------------------------------------------------------------------------------------------------------------------------

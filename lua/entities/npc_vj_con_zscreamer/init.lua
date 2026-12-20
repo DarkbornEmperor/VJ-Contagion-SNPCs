@@ -163,13 +163,15 @@ function ENT:Controller_Initialize(ply, controlEnt)
     ply:ChatPrint("USE: Attack Door")
     ply:ChatPrint("ATTACK2: Command")
 
+    local npc = self
+    npc.JumpParams.Enabled = false
     controlEnt.VJC_Player_DrawHUD = false
     function controlEnt:OnThink()
-        self:GetNPC():SetArrivalSpeed(9999)
-        self.VJC_NPC_CanTurn = self:GetCameraMode() == 2
-        self.VJC_BullseyeTracking = self:GetCameraMode() == 2
-        self:GetNPC().EnemyDetection = true
-        self:GetNPC().JumpParams.Enabled = false
+        local myNPC = self:GetNPC()
+        local myCamMode = self:GetCameraMode()
+        myNPC:SetArrivalSpeed(9999)
+        self.VJC_NPC_CanTurn = myCamMode == 2
+        self.VJC_BullseyeTracking = myCamMode == 2
     end
 
     net.Start("VJ_CON_Zombie_HUD")
@@ -177,7 +179,10 @@ function ENT:Controller_Initialize(ply, controlEnt)
         net.WriteEntity(self)
     net.Send(ply)
 
-    function self.VJ_Controller:OnStopControlling()
+    function controlEnt:OnStopControlling()
+        if IsValid(npc) then
+            npc.JumpParams.Enabled = true
+        end
         net.Start("VJ_CON_Zombie_HUD")
             net.WriteBool(true)
             net.WriteEntity(self)
